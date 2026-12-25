@@ -11,7 +11,7 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.15;margin:0}h1
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(3vw,16px)}.mut{color:var(--mut)}.small{font-size:13px}.rose{color:var(--rose)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:6px;align-items:center}nav .tabs{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav .tabs>*{flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mut);padding:13px 12px;min-height:48px;text-decoration:none;font-weight:500;font-size:15px}nav [aria-current=page]{color:var(--ink);border-color:var(--ink)}
-.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px}.lang button{border:0;border-radius:999px;background:none;min-height:34px;padding:2px 11px;color:var(--mut)}.lang [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px}.lang button{border:0;border-radius:999px;background:none;min-height:34px;padding:2px 11px;color:var(--mut)}.lang.onoff button{min-height:44px;padding:2px 16px}.lang [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 main{padding-block:24px 60px}.stack{display:grid;gap:16px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>.grow{flex:1 1 200px}.panel{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tile b{display:block;font:500 28px/1.1 "Inter Tight",sans-serif}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}
 label{display:grid;gap:5px;font-size:14px;color:var(--mut)}label.ck{display:flex;gap:8px;align-items:center;min-height:44px}input,select,textarea{font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}input[type=checkbox]{width:20px;min-height:20px}
@@ -45,7 +45,7 @@ const e_ = encodeURIComponent;
 const REST = 10 * 60000; let touched = Date.now(), wake = null;
 const back = () => { touched = Date.now(); if (wake && !document.hidden) { const f = wake; wake = null; f(); } };
 for (const e of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'focus']) addEventListener(e, back, { passive: true }); document.addEventListener('visibilitychange', () => { if (!document.hidden) back(); });
-let me = null, tab = 'live', timer = 0, days = 28, src = null;
+let me = null, tab = 'live', timer = 0, days = 28, src = null, live = false; // off on every visit: only the owner's click starts reading
 function tabs() {
   const t = [['live', L('Theo dõi', 'Monitoring')], ...(me?.role === 'admin' ? [['links', L('Kết nối', 'Connections')], ['users', L('Người dùng', 'Users')]] : [])];
   put(document.querySelector('#tabs'), el('a', { href: '/' }, L('← Bản đồ mẫu', '← Sample map')), me && t.map(([k, n]) => el('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => { tab = k; draw(); } }, n)), me && btn(L('Thoát', 'Sign out'), async () => { await api('POST', 'logout').catch(() => {}); me = null; start(); }));
@@ -76,13 +76,16 @@ async function liveTab() {
   const list = await api('GET', 'sources').catch(e => { put(page, msg(e.message, 'bad')); }); if (!list || tab !== 'live') return;
   if (!list.length) return put(page, el('div', { class: 'panel' }, el('h1', {}, L('Chưa có nguồn dữ liệu nào', 'No data source yet')), el('p', {}, L('SNM chưa nối với hệ thống nào. Người quản trị tạo kết nối, rồi tạo nguồn đọc ở tab Kết nối.', 'SNM is not connected to any system. An administrator creates a connection, then a source, in the Connections tab.')), me.role === 'admin' && el('div', {}, btn(L('Mở Kết nối', 'Open Connections'), () => { tab = 'links'; draw(); }, 'pri'))));
   if (!list.some(s => s.name === src)) src = list[0].name; const body = el('div', { class: 'stack' }), st = el('p', { class: 'mut small', role: 'status' }), o = { src, days: String(days) };
-  put(page, el('div', { class: 'row' }, el('h1', { class: 'grow' }, L('Quyết định thật, đọc từ hệ thống khác', 'Real decisions, read from another system')), el('div', {}, sel(o, 'src', list.map(s => [s.name, s.name]), () => { src = o.src; draw(); })), el('div', {}, sel(o, 'days', [['7', L('7 ngày', '7 days')], ['28', L('28 ngày', '28 days')], ['90', L('90 ngày', '90 days')]], () => { days = +o.days; draw(); }))), st, body);
-  const mine = src; let was = ''; const loop = async () => {
-    if (tab !== 'live' || src !== mine || !me) return;
+  const sw = (on, t) => el('button', { type: 'button', 'aria-pressed': String(live === on), onclick: () => { if (live !== on) { live = on; draw(); } } }, t);
+  put(page, el('div', { class: 'row' }, el('h1', { class: 'grow' }, L('Quyết định thật, đọc từ hệ thống khác', 'Real decisions, read from another system')), el('div', { class: 'lang onoff', role: 'group', 'aria-label': L('Đọc dữ liệu', 'Reading') }, sw(false, L('Tắt', 'Off')), sw(true, 'Live')), el('div', {}, sel(o, 'src', list.map(s => [s.name, s.name]), () => { src = o.src; draw(); })), el('div', {}, sel(o, 'days', [['7', L('7 ngày', '7 days')], ['28', L('28 ngày', '28 days')], ['90', L('90 ngày', '90 days')]], () => { days = +o.days; draw(); }))), st, body);
+  const mine = src;
+  if (!live) { try { const v = await api('GET', `live/${e_(mine)}?days=${days}`); if (tab !== 'live' || src !== mine || live || !me) return; st.textContent = v.read_ms ? L(`Đang tắt. Số liệu lưu lúc ${when(v.read_ms)}. Bấm Live để đọc tiếp.`, `Off. Figures saved at ${when(v.read_ms)}. Press Live to read on.`) : L('Đang tắt, chưa đọc lần nào. Bấm Live để đọc.', 'Off, nothing read yet. Press Live to read.'); put(body, show(v)); } catch (e) { st.textContent = e.message; } return; }
+  let was = ''; const loop = async () => {
+    if (tab !== 'live' || src !== mine || !live || !me) return;
     if (document.hidden || Date.now() - touched > REST) { wake = loop; st.textContent = L('Đang nghỉ để tiết kiệm hạn mức. Chạm vào trang để đọc tiếp.', 'Resting to save the free allowance. Touch the page to read on.'); return; }
-    let p = {}; try { p = await api('POST', `sources/${e_(mine)}/pull`, {}); const v = await api('GET', `live/${e_(mine)}?days=${days}`); if (tab !== 'live' || src !== mine || !me) return;
-      st.textContent = L(`Đọc lần cuối ${when(v.read_ms)}. Trang tự đọc tiếp mỗi 30 giây khi anh đang xem.`, `Last read ${when(v.read_ms)}. The page reads on every 30 seconds while you are looking.`) + (p.more ? L(' Đang đọc nốt dữ liệu cũ…', ' Still reading older data…') : ''); const now = JSON.stringify({ ...v, read_ms: 0 }); if (now !== was) { was = now; put(body, show(v)); } } catch (e) { st.textContent = e.message; }
-    if (tab === 'live' && src === mine && me) timer = setTimeout(loop, p.more ? 300 : 30000);
+    let p = {}; try { p = await api('POST', `sources/${e_(mine)}/pull`, {}); const v = await api('GET', `live/${e_(mine)}?days=${days}`); if (tab !== 'live' || src !== mine || !live || !me) return;
+      st.textContent = L(`Đọc lần cuối ${when(v.read_ms)}. Đang Live, 30 giây đọc một lần.`, `Last read ${when(v.read_ms)}. Live, one read every 30 seconds.`) + (p.more ? L(' Đang đọc nốt dữ liệu cũ…', ' Still reading older data…') : ''); const now = JSON.stringify({ ...v, read_ms: 0 }); if (now !== was) { was = now; put(body, show(v)); } } catch (e) { st.textContent = e.message; }
+    if (tab === 'live' && src === mine && live && me) timer = setTimeout(loop, p.more ? 300 : 30000);
   }; loop();
 }
 function show(v) {

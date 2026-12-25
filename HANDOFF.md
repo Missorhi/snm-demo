@@ -24,7 +24,7 @@ Thiếu một trong hai thì `/live` hiện phần còn thiếu, bản đồ m�
 
 ## Đọc dữ liệu
 
-Không có hệ thống nào được khai sẵn trong mã. Chủ SNM tạo kết nối, rồi khai đường dẫn và vị trí từng trường (có nút điền theo mẫu BDE). SNM lưu vị trí đọc cùng lúc với dữ liệu, nên mất kết nối thì đọc tiếp, không sót, không trùng. Đọc mỗi 30 giây khi có người đang xem `/live`. Tab bị ẩn hoặc 10 phút không chạm thì nghỉ, để database miễn phí được ngủ; lần xem sau đọc bù.
+Không có hệ thống nào được khai sẵn trong mã. Chủ SNM tạo kết nối, rồi khai đường dẫn và vị trí từng trường (có nút điền theo mẫu BDE). SNM lưu vị trí đọc cùng lúc với dữ liệu, nên mất kết nối thì đọc tiếp, không sót, không trùng. Trang `/live` có hai nút Tắt và Live, mở trang luôn là Tắt (chỉ xem số đã lưu). Bật Live thì đọc mỗi 30 giây. Tab bị ẩn hoặc 10 phút không chạm thì nghỉ, để database miễn phí được ngủ; lần xem sau đọc bù.
 
 Luật thay đổi bất thường: so tỷ lệ 7 ngày gần nhất với 28 ngày trước đó, báo khi |z| > 4 và lệch từ 3 điểm phần trăm, mỗi bên từ 20 quyết định.
 
