@@ -36,7 +36,8 @@ async def main():
                 await g.goto(S + '/live'); await fill('Tên đăng nhập', 'hai'); await fill('Mật khẩu', PW); await click('Đăng nhập'); await g.wait_for_selector('nav >> text=Kết nối'); await click('Kết nối'); await g.wait_for_selector('text=2. Nguồn đọc'); await shot('3')
             await click('Theo dõi'); await g.wait_for_selector('h2:text-is("Luật theo GNM")'); t0 = await g.inner_text('.tile >> nth=0 >> b'); assert int(t0) == len(cases) * (1 if n == 'w' else 2), t0; await shot('4')
             if n == 'w':  # a new decision in BDE shows up without a click
-                send('SAU'); await g.wait_for_function(f"document.querySelector('.tile b').textContent == '{2 * len(cases)}'", timeout=25000)
+                send('SAU'); await g.wait_for_function(f"document.querySelector('.tile b').textContent == '{2 * len(cases)}'", timeout=45000)
+                n0 = await g.evaluate('performance.getEntriesByType("resource").filter(x => x.name.includes("/pull")).length'); await g.evaluate('touched = 0; clearTimeout(timer); liveTab()'); await g.wait_for_selector('text=Đang nghỉ để tiết kiệm hạn mức'); assert await g.evaluate('performance.getEntriesByType("resource").filter(x => x.name.includes("/pull")).length') == n0; await g.mouse.move(200, 300); await g.mouse.move(210, 310); await g.wait_for_selector('text=Đọc lần cuối')
             else: await click('Người dùng'); await g.wait_for_selector('text=Thêm người dùng'); await shot('5')
             await g.click('[data-lang=en]'); await g.wait_for_selector('nav >> text=Monitoring'); await g.wait_for_selector('h2:text-is("Rules by GNM")'); left = await g.evaluate("[...document.querySelectorAll('nav,h1,h2,h3,button,label,th,.msg')].map(e=>e.innerText).filter(t=>/[ạ-ỹđơư]/i.test(t))"); assert not left, left; await shot('6'); await g.click('[data-lang=vi]'); assert not errs, errs
         await b.close()

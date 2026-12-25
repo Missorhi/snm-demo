@@ -41,12 +41,16 @@ const said = m => EN ? SAID.find(([v]) => m.startsWith(v))?.[1] ?? m : m;
 async function api(m, p, b) { const r = await fetch('/api/' + p, { method: m, headers: { 'content-type': 'application/json', 'x-snm': '1' }, body: b === undefined ? undefined : JSON.stringify(b) }), t = await r.text(); let o; try { o = JSON.parse(t); } catch { throw new Error(L('Máy chủ SNM chưa chạy', 'The SNM server is not running')); } if (r.status === 401 && me) { me = null; start(); } if (!r.ok) throw new Error(said(o.error ?? 'HTTP ' + r.status)); return o; }
 const doing = (box, f) => async e => { const b = e?.currentTarget; if (b) b.disabled = true; try { put(box, await f() ?? []); } catch (x) { put(box, msg(x.message, 'bad')); } finally { if (b) b.disabled = false; } };
 const e_ = encodeURIComponent;
+// A page left open keeps the database awake, which uses up a free plan. It stops when nobody looks: hidden, or untouched for ten minutes.
+const REST = 10 * 60000; let touched = Date.now(), wake = null;
+const back = () => { touched = Date.now(); if (wake && !document.hidden) { const f = wake; wake = null; f(); } };
+for (const e of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'focus']) addEventListener(e, back, { passive: true }); document.addEventListener('visibilitychange', () => { if (!document.hidden) back(); });
 let me = null, tab = 'live', timer = 0, days = 28, src = null;
 function tabs() {
   const t = [['live', L('Theo dõi', 'Monitoring')], ...(me?.role === 'admin' ? [['links', L('Kết nối', 'Connections')], ['users', L('Người dùng', 'Users')]] : [])];
   put(document.querySelector('#tabs'), el('a', { href: '/' }, L('← Bản đồ mẫu', '← Sample map')), me && t.map(([k, n]) => el('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => { tab = k; draw(); } }, n)), me && btn(L('Thoát', 'Sign out'), async () => { await api('POST', 'logout').catch(() => {}); me = null; start(); }));
 }
-function draw() { clearTimeout(timer); tabs(); ({ live: liveTab, links: linksTab, users: usersTab })[tab](); }
+function draw() { clearTimeout(timer); wake = null; tabs(); ({ live: liveTab, links: linksTab, users: usersTab })[tab](); }
 async function start() {
   clearTimeout(timer); let s; try { s = await api('GET', 'status'); } catch (e) { tabs(); return put(page, msg(e.message, 'bad')); }
   me = s.user; if (me) return draw(); tabs(); const out = el('div');
@@ -74,9 +78,11 @@ async function liveTab() {
   if (!list.some(s => s.name === src)) src = list[0].name; const body = el('div', { class: 'stack' }), st = el('p', { class: 'mut small', role: 'status' }), o = { src, days: String(days) };
   put(page, el('div', { class: 'row' }, el('h1', { class: 'grow' }, L('Quyết định thật, đọc từ hệ thống khác', 'Real decisions, read from another system')), el('div', {}, sel(o, 'src', list.map(s => [s.name, s.name]), () => { src = o.src; draw(); })), el('div', {}, sel(o, 'days', [['7', L('7 ngày', '7 days')], ['28', L('28 ngày', '28 days')], ['90', L('90 ngày', '90 days')]], () => { days = +o.days; draw(); }))), st, body);
   const mine = src; let was = ''; const loop = async () => {
+    if (tab !== 'live' || src !== mine || !me) return;
+    if (document.hidden || Date.now() - touched > REST) { wake = loop; st.textContent = L('Đang nghỉ để tiết kiệm hạn mức. Chạm vào trang để đọc tiếp.', 'Resting to save the free allowance. Touch the page to read on.'); return; }
     let p = {}; try { p = await api('POST', `sources/${e_(mine)}/pull`, {}); const v = await api('GET', `live/${e_(mine)}?days=${days}`); if (tab !== 'live' || src !== mine || !me) return;
-      st.textContent = L(`Đọc lần cuối ${when(v.read_ms)}. Trang tự đọc tiếp mỗi 10 giây khi đang mở.`, `Last read ${when(v.read_ms)}. The page reads on every 10 seconds while it is open.`) + (p.more ? L(' Đang đọc nốt dữ liệu cũ…', ' Still reading older data…') : ''); const now = JSON.stringify({ ...v, read_ms: 0 }); if (now !== was) { was = now; put(body, show(v)); } } catch (e) { st.textContent = e.message; }
-    if (tab === 'live' && src === mine && me) timer = setTimeout(loop, p.more ? 300 : 10000);
+      st.textContent = L(`Đọc lần cuối ${when(v.read_ms)}. Trang tự đọc tiếp mỗi 30 giây khi anh đang xem.`, `Last read ${when(v.read_ms)}. The page reads on every 30 seconds while you are looking.`) + (p.more ? L(' Đang đọc nốt dữ liệu cũ…', ' Still reading older data…') : ''); const now = JSON.stringify({ ...v, read_ms: 0 }); if (now !== was) { was = now; put(body, show(v)); } } catch (e) { st.textContent = e.message; }
+    if (tab === 'live' && src === mine && me) timer = setTimeout(loop, p.more ? 300 : 30000);
   }; loop();
 }
 function show(v) {
