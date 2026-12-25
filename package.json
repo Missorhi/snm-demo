@@ -1,0 +1,8 @@
+{
+  "name": "snm",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Bản đồ thẩm quyền SNM",
+  "engines": { "node": ">=20" },
+  "dependencies": { "pg": "^8.13.0" }
+}
