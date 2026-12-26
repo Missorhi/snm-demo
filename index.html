@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản đồ thẩm quyền SNM</title>
-<meta name="claude:search" content="Bản đồ thẩm quyền tham số SNM v3 cho một ngân hàng giả định Bank X: soi phân bố quyết định để mắt người tìm điểm lạ mà luật tự động bỏ sót, truy vết một quyết định về luật engine, ô MFM, GNM và SNM, xem cấu trúc dữ liệu và thiết kế API nối backend. Nền tím than, chữ trắng, điểm có vấn đề tô hồng. Giống một bảng điều khiển quản trị rủi ro kiểu small multiples kết hợp sơ đồ lineage.">
+<meta name="claude:search" content="Bản đồ thẩm quyền tham số SNM v3 cho một ngân hàng giả định Bank X: soi phân bố quyết định để mắt người tìm điểm lạ mà luật tự động bỏ sót, truy vết một quyết định về luật engine, ô MFM, GNM và SNM, xem cấu trúc dữ liệu và thiết kế API nối backend. Nền xanh lục đậm, chữ trắng, điểm có vấn đề tô hồng. Giống một bảng điều khiển quản trị rủi ro kiểu small multiples kết hợp sơ đồ lineage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--p1:#24162b;--p2:#2e1d36;--ink:#f7f1f8;--mut:#bfb0cc;--dusk:#8f7aa8;--line:#3e2b48;--rose:#ff8fa3;--ok:#cfc3dc}
+:root{color-scheme:dark;--brand:#1fbf7a;--brand2:#7be0a8;--hero:linear-gradient(90deg,#e8483f,#ff9d8a) left bottom/100% 4px no-repeat,linear-gradient(115deg,#04362a 0%,#08694a 55%,#0f8f60 100%);--bg:#062019;--p1:#0c2d24;--p2:#133b30;--ink:#effaf5;--mut:#a6c7b9;--dusk:#a08fd0;--line:#245043;--rose:#ff8fa3;--ok:#c4ddd1}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -25,7 +25,7 @@ a{color:var(--ink)}
 .mut{color:var(--mut)}
 .small{font-size:13px}
 .rose{color:var(--rose)}
-header .top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+header.band{background:var(--hero)}header.band .mut,header.band .lede,header.band .kpi span{color:#d5efe3}header .top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 .lede{max-width:62ch;color:var(--mut);margin-top:14px;font-size:17px}
 .kpis{display:flex;flex-wrap:wrap;gap:10px 28px}
 .kpi b{display:block;font:500 30px/1 "Inter Tight",sans-serif}
@@ -34,7 +34,7 @@ header .top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-co
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .nv{display:flex;align-items:center;gap:10px;padding-inline:max(4vw,16px)}nav .tabs{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;color:var(--mut);padding:13px 14px;min-height:44px;border-bottom:2px solid transparent;font-weight:500}
-nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--brand)}
 nav .lang{flex:none;display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--p2)}nav .lang button{min-height:36px;min-width:46px;padding:4px 12px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--mut)}nav .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.rg{animation:rgp 1.6s ease-in-out infinite}@keyframes rgp{50%{stroke-opacity:.15}}@media(prefers-reduced-motion:reduce){.rg{animation:none}}.key3{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 4px;font-size:13px;color:var(--mut)}.key3 span{display:inline-flex;gap:6px;align-items:center}.key3 button{min-height:40px}
 .pick3 .bar{margin:6px 0}.pick3 button[aria-pressed=false]{opacity:.45;text-decoration:line-through}.pick3 .k{min-width:64px;display:inline-block}
 .ptl li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ptl button{min-height:32px;padding:4px 10px;font-size:13px}
@@ -47,7 +47,7 @@ details.more{margin:10px 0}details.more>summary{cursor:pointer;color:var(--mut);
 label.f{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
 select,textarea,input[type=text]{font:16px Inter,sans-serif;background:var(--p1);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
 button{font:500 15px Inter,sans-serif;background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
-button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.pri{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#032018;border-color:transparent}
 button.ghost{background:transparent}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .scroll{overflow-x:auto}
@@ -55,7 +55,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sp-wrap{min-width:760px}
 .sp svg{display:block;width:100%;height:auto}
 .sp .tp,.sp .sx,.sp .dg{cursor:pointer}
-.sp .tp:focus-visible circle.hit,.sp .sx:focus-visible rect,.sp .dg:focus-visible text{outline:none;stroke:#f7f1f8;stroke-width:2}
+.sp .tp:focus-visible circle.hit,.sp .sx:focus-visible rect,.sp .dg:focus-visible text{outline:none;stroke:#effaf5;stroke-width:2}
 .sp .dim{opacity:.13}
 .sp .fl{animation:flow3 1.5s linear infinite;pointer-events:none}
 @keyframes flow3{to{stroke-dashoffset:-18.1}}
@@ -127,13 +127,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .node.dim{opacity:.35}
 .node.on{outline:2px solid var(--ink)}
 .res{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.res small{color:#4a3a55}
+.res small{color:#2c5446}
 .evl{max-height:420px;overflow:auto}
 .evl button{display:block;width:100%;text-align:left;margin:0 0 6px;font-size:14px;background:var(--p1)}
 .evl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tgrid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px}
 @media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
-pre{background:#120a16;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ok);overflow-x:auto;margin:0}
+pre{background:#041813;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ok);overflow-x:auto;margin:0}
 .copy{float:right;margin:-4px 0 8px 8px}
 /* ER */
 .er{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -159,7 +159,7 @@ td.g.r{color:var(--rose)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-top:1px solid var(--line)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p2);display:grid;place-items:center;font-weight:600}
-.log{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;height:220px;overflow:auto;background:#120a16;border:1px solid var(--line);border-radius:10px;padding:10px}
+.log{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;height:220px;overflow:auto;background:#041813;border:1px solid var(--line);border-radius:10px;padding:10px}
 .log div{white-space:nowrap}
 .log .w{color:var(--rose)}
 .log button{all:unset;cursor:pointer;text-decoration:underline}
@@ -250,14 +250,14 @@ footer{color:var(--mut);font-size:13px}
     <span><svg width="16" height="12"><rect width="16" height="12" rx="2" fill="#ffd89a" fill-opacity=".35" stroke="#ffd89a"/></svg>Z · Bảng số liệu</span>
     <span><svg width="22" height="16"><rect x="1" y="2" width="20" height="12" fill="#fff" fill-opacity=".12"/><line x1="1" y1="2" x2="21" y2="2" stroke="#7d8bff" stroke-width="3"/><line x1="1" y1="14" x2="21" y2="14" stroke="#ffd89a" stroke-width="3"/></svg>Bảng GNM đứng: từ tầng vạch dưới tới tầng vạch trên</span>
     <span><svg width="22" height="16"><polygon points="5,4 21,4 17,13 1,13" fill="#c08cff" fill-opacity=".3"/><line x1="5" y1="4" x2="21" y2="4" stroke="#c5ee5f" stroke-width="2.5"/><line x1="1" y1="13" x2="17" y2="13" stroke="#c5ee5f" stroke-width="2.5"/></svg>Bảng GNM nằm: chỉ ở một tầng</span>
-    <span><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="#ff9a52" stroke="#070b16"/></svg>Ô luật MFM trên bảng</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="#ff9a52" stroke="#04150f"/></svg>Ô luật MFM trên bảng</span>
     <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#e0c36a"/></svg>Con số GNM sở hữu</span>
     <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#e0c36a" stroke-width="2" stroke-dasharray="3 2"/></svg>Con số GNM chỉ dùng</span>
     <span>Màu đường theo GNM nguồn: <b style="color:#ff9a52">Rủi ro</b> · <b style="color:#47b8ff">LIR &amp; vốn</b> · <b style="color:#3ff0c8">AI</b> · <b style="color:#c08cff">Kinh doanh</b> · <b style="color:#d6dcea">Quy định ngoài</b></span>
     <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#c9d3ee" stroke-width="3"/></svg>Khai quyền viết khung (D, C)</span>
     <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#c9d3ee" stroke-width="3" stroke-dasharray="7 5"/></svg>Chỉnh trong biên được giao (A, P)</span>
     <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#c9d3ee" stroke-width="3" stroke-dasharray="1.5 5" stroke-linecap="round"/></svg>Chỉ được dùng (U, M)</span>
-    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#060912" stroke-width="6"/><line x1="0" y1="5" x2="34" y2="5" stroke="#47b8ff" stroke-width="3"/><line x1="4" y1="5" x2="34" y2="5" stroke="#fff" stroke-width="2" stroke-dasharray=".1 9" stroke-linecap="round"/></svg>Chấm trắng chạy theo chiều tác động: từ ô luật xuống con số</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#03110c" stroke-width="6"/><line x1="0" y1="5" x2="34" y2="5" stroke="#47b8ff" stroke-width="3"/><line x1="4" y1="5" x2="34" y2="5" stroke="#fff" stroke-width="2" stroke-dasharray=".1 9" stroke-linecap="round"/></svg>Chấm trắng chạy theo chiều tác động: từ ô luật xuống con số</span>
     <span><svg width="34" height="12"><line x1="2" y1="6" x2="32" y2="6" stroke="#ff5d73" stroke-opacity=".5" stroke-width="9" stroke-linecap="round"/><line x1="2" y1="6" x2="32" y2="6" stroke="#c08cff" stroke-width="3"/></svg>Viền đỏ là vi phạm</span>
   </div>
   </details>
@@ -266,14 +266,14 @@ footer{color:var(--mut);font-size:13px}
   <div class="scroll"><div class="sp sp-wrap" id="space"></div></div>
   <div class="key3" id="key3" hidden><button data-h3="lens" id="b-lens" aria-pressed="false">Chỉ làm nổi điểm cần nhìn</button>
    <span><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2.6"/><circle cx="11" cy="11" r="8" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="30 60" transform="rotate(-90 11 11)" stroke-linecap="round"/><circle cx="11" cy="11" r="4.5" fill="#e0c36a"/></svg>Vòng trắng: tỷ lệ hồ sơ sát biên, đầy vòng là 25%</span>
-   <span><svg width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="4" fill="#070b16" stroke="#fff" stroke-width="1.3"/><path d="M4.5 12L9 5L13.5 12Z" fill="#fff"/></svg>Đổi mạnh so với kỳ trước</span>
+   <span><svg width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="4" fill="#04150f" stroke="#fff" stroke-width="1.3"/><path d="M4.5 12L9 5L13.5 12Z" fill="#fff"/></svg>Đổi mạnh so với kỳ trước</span>
    <span><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="#ff5d73" stroke="#fff" stroke-width="1.3"/><text x="9" y="13" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">!</text></svg>Vi phạm luật, viền đỏ nhấp nháy</span></div>
   <div class="legend lg" id="lgx" hidden>
-    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#cfc3dc" stroke-width="3"/></svg>Khai quyền viết khung (D, C)</span>
-    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#cfc3dc" stroke-width="3" stroke-dasharray="7 5"/></svg>Khai quyền chỉnh trong biên (A, P)</span>
-    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#cfc3dc" stroke-width="3" stroke-dasharray="1.5 5" stroke-linecap="round"/></svg>Chỉ được dùng (U, M)</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#c4ddd1" stroke-width="3"/></svg>Khai quyền viết khung (D, C)</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#c4ddd1" stroke-width="3" stroke-dasharray="7 5"/></svg>Khai quyền chỉnh trong biên (A, P)</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#c4ddd1" stroke-width="3" stroke-dasharray="1.5 5" stroke-linecap="round"/></svg>Chỉ được dùng (U, M)</span>
     <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#ff8fa3" stroke-width="3" stroke-dasharray="7 5"/></svg>Điểm đỏ, hoặc tác động chưa khai</span>
-    <span><svg width="34" height="14"><line x1="0" y1="7" x2="34" y2="7" stroke="#8f7aa8" stroke-opacity=".45" stroke-width="12"/><line x1="0" y1="7" x2="34" y2="7" stroke="#cfc3dc" stroke-width="2"/></svg>Kỳ kia dày hơn kỳ này: tác động đã yếu đi</span>
+    <span><svg width="34" height="14"><line x1="0" y1="7" x2="34" y2="7" stroke="#a08fd0" stroke-opacity=".45" stroke-width="12"/><line x1="0" y1="7" x2="34" y2="7" stroke="#c4ddd1" stroke-width="2"/></svg>Kỳ kia dày hơn kỳ này: tác động đã yếu đi</span>
   </div>
   <div class="two">
     <div class="panel" id="sinfo"></div>
@@ -318,11 +318,11 @@ footer{color:var(--mut);font-size:13px}
   <div class="legend">
     <span><i class="sw" style="background:rgba(143,122,168,.22)"></i>Vùng 1 tự động</span>
     <span><i class="sw" style="background:rgba(143,122,168,.45)"></i>Vùng 2 ngoại lệ</span>
-    <span><i class="sw" style="border:1px dashed #8f7aa8"></i>Vùng 3 từ chối</span>
-    <span><i class="sw" style="background:#f7f1f8"></i>Duyệt</span>
-    <span><i class="sw" style="background:#8f7aa8"></i>Từ chối</span>
+    <span><i class="sw" style="border:1px dashed #a08fd0"></i>Vùng 3 từ chối</span>
+    <span><i class="sw" style="background:#effaf5"></i>Duyệt</span>
+    <span><i class="sw" style="background:#a08fd0"></i>Từ chối</span>
     <span><i class="sw" style="background:#ff8fa3"></i>Điểm đỏ do luật bắt</span>
-    <span><i class="sw" style="box-shadow:inset 0 0 0 2px #f7f1f8"></i>Ô bạn đã đánh dấu</span>
+    <span><i class="sw" style="box-shadow:inset 0 0 0 2px #effaf5"></i>Ô bạn đã đánh dấu</span>
   </div>
 
   <div class="two">
@@ -642,17 +642,17 @@ function glyph(def,cur,prev,big){
  const nc=A.reduce((a,b)=>a+b,0)+Rj.reduce((a,b)=>a+b,0),np=Pv.reduce((a,b)=>a+b,0),k=np?nc/np:0;
  const mx=Math.max(1,...A.map((a,i)=>a+Rj[i]),...Pv.map(p=>p*k));
  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Phân bố">`;
- if(def.dir==='min'){s+=`<rect x="${x(def.F)}" y="${top}" width="${196-x(def.F)}" height="${ch}" fill="rgba(143,122,168,.22)"/><line x1="${x(def.F)}" x2="${x(def.F)}" y1="${top}" y2="${bot}" stroke="#8f7aa8" stroke-dasharray="3 2"/><line x1="${x(def.M)}" x2="${x(def.M)}" y1="${top}" y2="${bot}" stroke="#f7f1f8" stroke-opacity=".5"/>`}
+ if(def.dir==='min'){s+=`<rect x="${x(def.F)}" y="${top}" width="${196-x(def.F)}" height="${ch}" fill="rgba(143,122,168,.22)"/><line x1="${x(def.F)}" x2="${x(def.F)}" y1="${top}" y2="${bot}" stroke="#a08fd0" stroke-dasharray="3 2"/><line x1="${x(def.M)}" x2="${x(def.M)}" y1="${top}" y2="${bot}" stroke="#effaf5" stroke-opacity=".5"/>`}
  else if(def.dir==='fee'){s+=`<rect x="${x(def.M-12)}" y="${top}" width="${x(def.M+12)-x(def.M-12)}" height="${ch}" fill="rgba(143,122,168,.22)"/>`}
  else{s+=`<rect x="4" y="${top}" width="${x(def.P)-4}" height="${ch}" fill="rgba(143,122,168,.22)"/>`;
   if(def.R>def.P)s+=`<rect x="${x(def.P)}" y="${top}" width="${x(def.R)-x(def.P)}" height="${ch}" fill="rgba(143,122,168,.45)"/>`;
-  if(def.R<def.hi)s+=`<line x1="${x(def.R)}" x2="${x(def.R)}" y1="${top}" y2="${bot}" stroke="#8f7aa8" stroke-dasharray="3 2"/>`}
+  if(def.R<def.hi)s+=`<line x1="${x(def.R)}" x2="${x(def.R)}" y1="${top}" y2="${bot}" stroke="#a08fd0" stroke-dasharray="3 2"/>`}
  const bw=192/nb;
  for(let i=0;i<nb;i++){const a=A[i]/mx*ch,r=Rj[i]/mx*ch,X=4+i*bw+.6;
-  if(a)s+=`<rect x="${X}" y="${bot-a}" width="${bw-1.2}" height="${a}" fill="#f7f1f8"/>`;
-  if(r)s+=`<rect x="${X}" y="${bot-a-r}" width="${bw-1.2}" height="${r}" fill="#8f7aa8"/>`}
+  if(a)s+=`<rect x="${X}" y="${bot-a}" width="${bw-1.2}" height="${a}" fill="#effaf5"/>`;
+  if(r)s+=`<rect x="${X}" y="${bot-a-r}" width="${bw-1.2}" height="${r}" fill="#a08fd0"/>`}
  if(np){let p='';for(let i=0;i<nb;i++){const y=bot-Pv[i]*k/mx*ch,X=4+i*bw;p+=(i?'L':'M')+X+' '+y+'L'+(X+bw)+' '+y}
-  s+=`<path d="${p}" fill="none" stroke="#f7f1f8" stroke-opacity=".55" stroke-dasharray="2 2"/>`}
+  s+=`<path d="${p}" fill="none" stroke="#effaf5" stroke-opacity=".55" stroke-dasharray="2 2"/>`}
  return {svg:s+'</svg>',n:nc};
 }
 function zoneOfVal(def,v){if(v==null)return null;if(def.dir==='min')return v<def.F?3:1;if(def.dir==='fee')return v<def.M?2:1;return v<=def.P?1:v<=def.R?2:3}
@@ -795,7 +795,7 @@ function drawLines(hl){
  const b=tr.getBoundingClientRect(),pos=id=>{const n=tr.querySelector(`[data-n="${CSS.escape(id)}"]`);if(!n)return null;const r=n.getBoundingClientRect();return {l:r.left-b.left,r:r.right-b.left,y:r.top-b.top+Math.min(22,r.height/2)}};
  const on=hl?pathOf(hl,tr._L):null;
  svg.innerHTML=tr._L.map(([a,c])=>{const p=pos(a),q=pos(c);if(!p||!q)return '';const x1=p.r,x2=q.l,m=(x1+x2)/2;const act=on&&on.has(a)&&on.has(c);
-  return `<path d="M${x1} ${p.y}C${m} ${p.y} ${m} ${q.y} ${x2} ${q.y}" fill="none" stroke="${act?'#f7f1f8':'#8f7aa8'}" stroke-opacity="${on?(act?1:.18):.6}" stroke-width="${act?2:1.2}"/>`}).join('');
+  return `<path d="M${x1} ${p.y}C${m} ${p.y} ${m} ${q.y} ${x2} ${q.y}" fill="none" stroke="${act?'#effaf5':'#a08fd0'}" stroke-opacity="${on?(act?1:.18):.6}" stroke-width="${act?2:1.2}"/>`}).join('');
  tr.querySelectorAll('.node').forEach(n=>{n.classList.toggle('dim',!!on&&!on.has(n.dataset.n));n.classList.toggle('on',n.dataset.n===hl)});
 }
 function pathOf(id,L){const s=new Set([id]);let ch=true;
@@ -906,43 +906,43 @@ function relOf(sel){if(!sel)return null;const [t,v]=sel.split(':');
  if(t==='p'){const ks=v==='AI'?['AI']:v==='F'?['RR','LV','KD','BN']:null;if(!ks)return null;const es=EDGE.filter(x=>ks.includes(x.s));return {e:new Set(es.map(x=>x.i)),tp:new Set(es.map(x=>x.tp)),b:new Set(ks)}}
  if(t==='d')return {e:new Set(EDGE.filter(x=>TP[x.tp][0]===v).map(x=>x.i)),tp:new Set(Object.keys(TP).filter(k=>TP[k][0]===v)),b:new Set(EDGE.filter(x=>TP[x.tp][0]===v).map(x=>x.s)),d:v};
  return null}
-const HALO=' stroke="#1a0f1f" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
+const HALO=' stroke="#062019" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
 function space(){
  if(!FORCE)forces();
  const cur=S.spw,oth=cur==='A'?'B':cur==='B'?'A':cur,R=relOf(S.ssel),bank=S.scope==='B';
  let h=`<svg viewBox="0 0 1100 730" role="group" aria-label="Không gian SNM: ranh giới, các GNM bên trong và các SNM tác động từ ngoài">`;
- if(bank)h+=`<rect x="176" y="6" width="916" height="718" rx="30" fill="rgba(143,122,168,.07)" stroke="#f7f1f8" stroke-opacity=".6" stroke-width="1.5"/><text x="192" y="100" fill="#f7f1f8" font-size="15" font-weight="600"${HALO} class="spn" data-sp="BANK" tabindex="0" role="button">SNM Ngân hàng · Bank X ▸</text>`;
- h+=`<rect x="196" y="112" width="880" height="516" rx="26" fill="rgba(143,122,168,${bank?'.05':'.09'})" stroke="#f7f1f8" stroke-opacity="${bank?'.45':'.8'}" stroke-width="1.5"${bank?' stroke-dasharray="6 5"':''}/>`;
- h+=`<g class="spn" data-sp="L" tabindex="0" role="button" aria-label="SNM Lending"><text x="216" y="598" fill="#f7f1f8" font-size="15" font-weight="600"${HALO}>SNM Lending ▸</text></g><text x="216" y="616" fill="#bfb0cc" font-size="12.5"${HALO}>${bank?'một SNM con bên trong':'ranh giới đang đứng xem'}</text>`;
+ if(bank)h+=`<rect x="176" y="6" width="916" height="718" rx="30" fill="rgba(143,122,168,.07)" stroke="#effaf5" stroke-opacity=".6" stroke-width="1.5"/><text x="192" y="100" fill="#effaf5" font-size="15" font-weight="600"${HALO} class="spn" data-sp="BANK" tabindex="0" role="button">SNM Ngân hàng · Bank X ▸</text>`;
+ h+=`<rect x="196" y="112" width="880" height="516" rx="26" fill="rgba(143,122,168,${bank?'.05':'.09'})" stroke="#effaf5" stroke-opacity="${bank?'.45':'.8'}" stroke-width="1.5"${bank?' stroke-dasharray="6 5"':''}/>`;
+ h+=`<g class="spn" data-sp="L" tabindex="0" role="button" aria-label="SNM Lending"><text x="216" y="598" fill="#effaf5" font-size="15" font-weight="600"${HALO}>SNM Lending ▸</text></g><text x="216" y="616" fill="#a6c7b9" font-size="12.5"${HALO}>${bank?'một SNM con bên trong':'ranh giới đang đứng xem'}</text>`;
  // edges under the discs: ghost of the other window, then this window
  for(const x of EDGE){const dim=R&&!R.e.has(x.i)?' class="dim"':'';
-  h+=`<path${dim} d="${epath(x)}" fill="none" stroke="#8f7aa8" stroke-opacity=".42" stroke-width="${(wOf(val(FORCE[x.i][oth])??0)+5).toFixed(1)}" stroke-opacity="${val(FORCE[x.i][oth])==null?.12:.42}" stroke-linecap="round"/>`}
+  h+=`<path${dim} d="${epath(x)}" fill="none" stroke="#a08fd0" stroke-opacity=".42" stroke-width="${(wOf(val(FORCE[x.i][oth])??0)+5).toFixed(1)}" stroke-opacity="${val(FORCE[x.i][oth])==null?.12:.42}" stroke-linecap="round"/>`}
  for(const x of EDGE){const dim=R&&!R.e.has(x.i)?' dim':'',red=isRed(x),F=FORCE[x.i][cur];
   const da=x.g==='C'||x.g==='D'?'':x.g==='U'||x.g==='M'?' stroke-dasharray="1.5 6"':' stroke-dasharray="8 6"';
   const v=val(F),na=v==null;
-  h+=`<path class="ed${dim}" d="${epath(x)}" fill="none" stroke="${red?'#ff8fa3':'#cfc3dc'}" stroke-width="${na?'1.2':wOf(v).toFixed(1)}"${na?` stroke-opacity="${red?.7:.3}"`:''}${da} stroke-linecap="round"><title>${esc((x.s==='BN'?'Quy định bên ngoài':SNM[x.s])+' → '+TP[x.tp][1]+' ('+DISC[TP[x.tp][0]].n+'): '+MEAS[S.meas][0].toLowerCase()+' '+vtx(F))}</title></path>`}
+  h+=`<path class="ed${dim}" d="${epath(x)}" fill="none" stroke="${red?'#ff8fa3':'#c4ddd1'}" stroke-width="${na?'1.2':wOf(v).toFixed(1)}"${na?` stroke-opacity="${red?.7:.3}"`:''}${da} stroke-linecap="round"><title>${esc((x.s==='BN'?'Quy định bên ngoài':SNM[x.s])+' → '+TP[x.tp][1]+' ('+DISC[TP[x.tp][0]].n+'): '+MEAS[S.meas][0].toLowerCase()+' '+vtx(F))}</title></path>`}
  // discs
  for(const [k,d] of Object.entries(DISC)){const dim=R&&R.d&&R.d!==k?' dim':'';
-  h+=`<g class="${dim}"><circle cx="${d.x}" cy="${d.y}" r="${d.r}" fill="#24162b" stroke="#8f7aa8" stroke-opacity=".8"/>`;
-  h+=`<circle cx="${d.x}" cy="${d.y}" r="${d.r*.55}" fill="none" stroke="#3e2b48" stroke-dasharray="2 4"/>`;
-  h+=`<circle cx="${d.x}" cy="${d.y}" r="19" fill="#2e1d36" stroke="#bfb0cc"/><text x="${d.x}" y="${d.y+3.5}" text-anchor="middle" fill="#bfb0cc" font-size="9.5">engine</text></g>`;
-  h+=`<g class="dg${dim}" data-dg="${k}" tabindex="0" role="button" aria-label="${esc(d.n)}"><text x="${d.x}" y="${d.y-d.r-12}" text-anchor="middle" fill="#f7f1f8" font-size="14" font-weight="600"${HALO}>${d.n}</text></g>`}
+  h+=`<g class="${dim}"><circle cx="${d.x}" cy="${d.y}" r="${d.r}" fill="#0c2d24" stroke="#a08fd0" stroke-opacity=".8"/>`;
+  h+=`<circle cx="${d.x}" cy="${d.y}" r="${d.r*.55}" fill="none" stroke="#245043" stroke-dasharray="2 4"/>`;
+  h+=`<circle cx="${d.x}" cy="${d.y}" r="19" fill="#133b30" stroke="#a6c7b9"/><text x="${d.x}" y="${d.y+3.5}" text-anchor="middle" fill="#a6c7b9" font-size="9.5">engine</text></g>`;
+  h+=`<g class="dg${dim}" data-dg="${k}" tabindex="0" role="button" aria-label="${esc(d.n)}"><text x="${d.x}" y="${d.y-d.r-12}" text-anchor="middle" fill="#effaf5" font-size="14" font-weight="600"${HALO}>${d.n}</text></g>`}
  // touchpoints on the rim, labels inside
  for(const [id,t] of Object.entries(TP)){const [px,py]=tpXY(id),a=t[2]*Math.PI/180,c=Math.cos(a),s=Math.sin(a),dim=R&&!R.tp.has(id)?' dim':'';
   const fl=(S.flags&&t[5])||(S.ans&&id==='CC.HM');let lx,ly,an;
   if(Math.abs(c)<.42){an='middle';lx=px;ly=py-s*17+4}else{an=c>0?'end':'start';lx=px-c*13;ly=py-s*6+4.5}
   const nod=t[3].length===1&&!CELL[t[3][0]].own,two=t[5]==='F2',X=px.toFixed(1),Y=py.toFixed(1);
   h+=`<g class="tp${dim}" data-tp="${id}" tabindex="0" role="button" aria-label="${esc(t[1]+', '+DISC[t[0]].n)}"><circle class="hit" cx="${X}" cy="${Y}" r="14" fill="transparent"/>`;
-  if(two)h+=`<circle cx="${X}" cy="${Y}" r="11" fill="#24162b" stroke="${fl?'#ff8fa3':'#bfb0cc'}" stroke-width="1.5"/>`;
-  h+=nod?`<circle cx="${X}" cy="${Y}" r="6.5" fill="#1a0f1f" stroke="${fl?'#ff8fa3':'#bfb0cc'}" stroke-width="2"/>`:`<circle cx="${X}" cy="${Y}" r="6.5" fill="${fl?'#ff8fa3':'#f7f1f8'}"/>`;
-  if(S.ssel==='t:'+id)h+=`<circle cx="${X}" cy="${Y}" r="15" fill="none" stroke="#f7f1f8" stroke-width="2"/>`;
-  h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}" fill="${fl?'#ff8fa3':'#f7f1f8'}" font-size="12.5"${HALO.replace('#1a0f1f','#24162b')}>${esc(t[1])}</text></g>`}
+  if(two)h+=`<circle cx="${X}" cy="${Y}" r="11" fill="#0c2d24" stroke="${fl?'#ff8fa3':'#a6c7b9'}" stroke-width="1.5"/>`;
+  h+=nod?`<circle cx="${X}" cy="${Y}" r="6.5" fill="#062019" stroke="${fl?'#ff8fa3':'#a6c7b9'}" stroke-width="2"/>`:`<circle cx="${X}" cy="${Y}" r="6.5" fill="${fl?'#ff8fa3':'#effaf5'}"/>`;
+  if(S.ssel==='t:'+id)h+=`<circle cx="${X}" cy="${Y}" r="15" fill="none" stroke="#effaf5" stroke-width="2"/>`;
+  h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}" fill="${fl?'#ff8fa3':'#effaf5'}" font-size="12.5"${HALO.replace('#062019','#0c2d24')}>${esc(t[1])}</text></g>`}
  // SNM boxes
  for(const [k,[bx,by,bw]] of Object.entries(BOX)){const es=EDGE.filter(x=>x.s===k),inside=bank&&k!=='BN',dim=R&&!R.b.has(k)?' dim':'',on=S.ssel==='s:'+k;
   const nr=es.filter(isRed).length,nm=k==='BN'?'Quy định bên ngoài':SNM[k];
-  h+=`<g class="sx${dim}" data-sx="${k}" tabindex="0" role="button" aria-label="${esc(nm)}"><rect x="${bx}" y="${by}" width="${bw}" height="${BH}" rx="10" fill="${inside?'#2e1d36':'#1a0f1f'}" stroke="${on?'#f7f1f8':nr?'#ff8fa3':'#8f7aa8'}" stroke-width="${on?2:1.2}"${inside?'':' stroke-dasharray="5 4"'}/>`;
-  h+=`<text x="${bx+12}" y="${by+23}" fill="#f7f1f8" font-size="14" font-weight="600">${esc(nm)}</text>`;
-  h+=`<text x="${bx+12}" y="${by+43}" fill="${nr?'#ff8fa3':'#bfb0cc'}" font-size="12">${es.length} đường vào${nr?' · '+nr+' điểm đỏ':''}${k==='BN'?'':' · '+(inside?'bên trong':'bên ngoài')}</text></g>`}
+  h+=`<g class="sx${dim}" data-sx="${k}" tabindex="0" role="button" aria-label="${esc(nm)}"><rect x="${bx}" y="${by}" width="${bw}" height="${BH}" rx="10" fill="${inside?'#133b30':'#062019'}" stroke="${on?'#effaf5':nr?'#ff8fa3':'#a08fd0'}" stroke-width="${on?2:1.2}"${inside?'':' stroke-dasharray="5 4"'}/>`;
+  h+=`<text x="${bx+12}" y="${by+23}" fill="#effaf5" font-size="14" font-weight="600">${esc(nm)}</text>`;
+  h+=`<text x="${bx+12}" y="${by+43}" fill="${nr?'#ff8fa3':'#a6c7b9'}" font-size="12">${es.length} đường vào${nr?' · '+nr+' điểm đỏ':''}${k==='BN'?'':' · '+(inside?'bên trong':'bên ngoài')}</text></g>`}
  h+='</svg>';
  const is3=S.dim==='3';$('#space').classList.toggle('is3',is3);$('#space').innerHTML=is3?svg3():h;
  $('#ctl3').hidden=!is3;$('#pick3').hidden=!is3;$('#key3').hidden=!is3;pick3();$('#help3').hidden=!is3;$('#lg3').hidden=!is3;$('#howto').hidden=!is3;$('#lgx').hidden=is3;
@@ -1087,18 +1087,18 @@ function sig3(id,cur){const es=EDGE.filter(x=>x.tp===id&&vis3(x)),pv=cur==='B'?'
 function svg3(){
  const box=$('#space'),W=Math.max(320,Math.round(box.clientWidth||1000)),ph=W<600,bank=S.scope==='B',H=ph?Math.round(Math.max(380,Math.min(820,(W-40)*cam3(W,600,bank).ar+50))):Math.round(Math.min(900,Math.max(520,(W-100)*cam3(W,700,bank).ar+70))),pr=cam3(W,H,bank);
  const cur=S.spw,oth=cur==='A'?'B':cur==='B'?'A':cur,R=relOf(S.ssel),f1=v=>v.toFixed(1),big=!ph,sc=pr([300,150,0])[3],quiet=!R,flatv=V3.pitch>70;
- const HL=' stroke="#070b16" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
+ const HL=' stroke="#04150f" stroke-width="4" paint-order="stroke" stroke-linejoin="round"';
  const pts=a=>a.map(P=>{const q=pr(P);return f1(q[0])+','+f1(q[1])}).join(' ');
  const ln=(a,b,at)=>{const p=pr(a),q=pr(b);return `<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"${at}/>`};
  const lft=a=>a.map(P=>pr(P)).reduce((m,q)=>q[0]<m[0]?q:m);
  const tx=(q,t,at,dx=0,dy=0)=>`<text x="${f1(q[0]+dx)}" y="${f1(q[1]+dy)}"${at}${HL}>${t}</text>`;
  const quad=(z,i=0)=>[[X0+i,Y0+i,z],[X1-i,Y0+i,z],[X1-i,Y1-i,z],[X0+i,Y1-i,z]];
  const FS=big?13:12;
- let h=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Không gian SNM ba chiều: SNM Lending ở dưới chứa ba bảng GNM sản phẩm, SNM AI và các SNM chức năng phía trên có bảng GNM riêng, đường tín hiệu tô theo GNM nguồn"><defs><radialGradient id="bg3" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="#121b38"/><stop offset="1" stop-color="#070b16"/></radialGradient></defs><rect width="${W}" height="${H}" rx="14" fill="url(#bg3)"/>`;
+ let h=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Không gian SNM ba chiều: SNM Lending ở dưới chứa ba bảng GNM sản phẩm, SNM AI và các SNM chức năng phía trên có bảng GNM riêng, đường tín hiệu tô theo GNM nguồn"><defs><radialGradient id="bg3" cx="50%" cy="38%" r="78%"><stop offset="0" stop-color="#121b38"/><stop offset="1" stop-color="#04150f"/></radialGradient></defs><rect width="${W}" height="${H}" rx="14" fill="url(#bg3)"/>`;
  let lab='';
  if(bank){const X=[X0-160,X1+30],Y=[Y0-30,Y1+60],Z=[-30,TOP3+50],c=[];for(const x of X)for(const y of Y)for(const z of Z)c.push([x,y,z]);
-  for(const [a,b] of [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]])h+=ln(c[a],c[b],' stroke="#f7f1f8" stroke-opacity=".35" stroke-dasharray="7 6"');
-  lab+=`<g class="spn" data-sp="BANK" tabindex="0" role="button" aria-label="SNM Ngân hàng">${tx(lft([[X[0],Y[0],Z[1]],[X[0],Y[1],Z[1]]]),(big?'SNM Ngân hàng · Bank X':'SNM Ngân hàng')+' ▸',` fill="#f7f1f8" font-size="${FS+1}" font-weight="700"`,2,-10)}</g>`}
+  for(const [a,b] of [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]])h+=ln(c[a],c[b],' stroke="#effaf5" stroke-opacity=".35" stroke-dasharray="7 6"');
+  lab+=`<g class="spn" data-sp="BANK" tabindex="0" role="button" aria-label="SNM Ngân hàng">${tx(lft([[X[0],Y[0],Z[1]],[X[0],Y[1],Z[1]]]),(big?'SNM Ngân hàng · Bank X':'SNM Ngân hàng')+' ▸',` fill="#effaf5" font-size="${FS+1}" font-weight="700"`,2,-10)}</g>`}
  const spaceName={L:'SNM Lending'+(bank?' · bên trong':' · chỗ đang đứng'),AI:'SNM AI'+(bank?' · bên trong':' · bên ngoài'),F:(bank?'SNM chức năng · bên trong':'SNM chức năng · bên ngoài')};
  // each space: faint footprint on Z, then only the back right-angle corner of the A/B/C/Z grid
  for(const sp of ['F','AI','L']){const z0=SPC[sp].z,zA=lz(sp,'A'),c4=[[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1]];
@@ -1146,14 +1146,14 @@ function svg3(){
   for(const c of x.cells){const n=b.ns.find(n=>n.c===c),p=path(n,b,x),main=c===pc0;
    let s='';if(main&&red)s+=`<path class="rg" d="${p.d}" fill="none" stroke="${RED3}" stroke-opacity="${rel?.75:.6}" stroke-width="${f1(w+10*ks)}" stroke-linejoin="round" stroke-linecap="round"/>`;
    if(main&&rel&&go!=null)s+=`<path d="${p.d}" fill="none" stroke="#c9d3ee" stroke-opacity=".22" stroke-width="${f1(ww(go)+5)}" stroke-linejoin="round" stroke-linecap="round"/>`;
-   if(main)s+=`<path d="${p.d}" fill="none" stroke="#060912" stroke-opacity=".95" stroke-width="${f1(w+3.4*ks)}" stroke-linejoin="round" stroke-linecap="round"/><path class="ed" d="${p.d}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${f1(w)}"${da} stroke-linejoin="round" stroke-linecap="round">${tl}</path>`+(na||dim?'':`<path class="fl" d="${p.d}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="${f1(Math.min(3.2,w*.42+1.3))}" stroke-dasharray=".1 18" stroke-linecap="round"/>`)+`<path d="${p.d}" fill="none" stroke="transparent" stroke-width="16" pointer-events="stroke">${tl}</path>`;
-   else s+=`<path d="${p.d}" fill="none" stroke="#060912" stroke-opacity=".8" stroke-width="3.6" stroke-linecap="round"/><path d="${p.d}" fill="none" stroke="${col}" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round">${tl}</path>`;
+   if(main)s+=`<path d="${p.d}" fill="none" stroke="#03110c" stroke-opacity=".95" stroke-width="${f1(w+3.4*ks)}" stroke-linejoin="round" stroke-linecap="round"/><path class="ed" d="${p.d}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${f1(w)}"${da} stroke-linejoin="round" stroke-linecap="round">${tl}</path>`+(na||dim?'':`<path class="fl" d="${p.d}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="${f1(Math.min(3.2,w*.42+1.3))}" stroke-dasharray=".1 18" stroke-linecap="round"/>`)+`<path d="${p.d}" fill="none" stroke="transparent" stroke-width="16" pointer-events="stroke">${tl}</path>`;
+   else s+=`<path d="${p.d}" fill="none" stroke="#03110c" stroke-opacity=".8" stroke-width="3.6" stroke-linecap="round"/><path d="${p.d}" fill="none" stroke="${col}" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round">${tl}</path>`;
    eg.push({z:p.z+(main?0:-1)+(red?1e5:0),s:`<g class="eg${dim}">${s}</g>`})}}
  h+=eg.sort((a,b)=>a.z-b.z).map(o=>o.s).join('');
  // rule nodes on the boards: small dots, they open with names when their GNM is picked
  for(const b of Object.values(BS)){const k=b.k,open=S.ssel==='s:'+k,st=S.ssel&&S.ssel[0]==='t';
   b.ns.forEach((n,i)=>{const q=pr([n.x,b.y,n.z]),rel=R&&n.es.some(e=>R.e.has(e.i)),dim=(R&&!rel)||(LZ&&!n.es.some(e=>NT.has(e.tp)||isRed(e)))?' dim':'',red=n.es.some(isRed),r=open||(st&&rel)?6:3.6,X=f1(q[0]),Y=f1(q[1]);
-   h+=`<g class="sx${dim}" data-sx="${k}" aria-hidden="true"><circle cx="${X}" cy="${Y}" r="${f1(r+(red?2.5:0))}" fill="${red?RED3:'#070b16'}"/><circle cx="${X}" cy="${Y}" r="${f1(r)}" fill="${DOM[k]}" stroke="#070b16" stroke-width="1"><title>${esc(b.nm+' › '+CELL[n.c].todo+' = '+CELL[n.c].val+' ('+n.c+')')}</title></circle></g>`;
+   h+=`<g class="sx${dim}" data-sx="${k}" aria-hidden="true"><circle cx="${X}" cy="${Y}" r="${f1(r+(red?2.5:0))}" fill="${red?RED3:'#04150f'}"/><circle cx="${X}" cy="${Y}" r="${f1(r)}" fill="${DOM[k]}" stroke="#04150f" stroke-width="1"><title>${esc(b.nm+' › '+CELL[n.c].todo+' = '+CELL[n.c].val+' ('+n.c+')')}</title></circle></g>`;
    if(open||(st&&rel)){const lx=f1(q[0]+3),ly=f1(q[1]-r-5);lab+=`<g class="${dim.trim()}" aria-hidden="true"><text x="${lx}" y="${ly}" transform="rotate(-58 ${lx} ${ly})" fill="${DOM[k]}" font-size="${FS-1}" font-weight="700"${HL}>${esc(N3[n.c]||n.c)}</text></g>`}})}
  // touchpoints: spheres on the bottom bar of each Lending GNM board
  const rr=Math.max(5,Math.min(9,7.5*sc/.62)),TL=[],BZ=ph?.68:1;let BG='';
@@ -1161,11 +1161,11 @@ function svg3(){
   const nod=t[3].length===1&&!CELL[t[3][0]].own,X=f1(q[0]),Y=f1(q[1]),sel=S.ssel==='t:'+id,show=(big&&V3.pitch>=15)||sel||(R&&R.tp.has(id)&&V3.pitch>=15);
   const tt=[t[1]+', '+DISC[t[0]].n];if(g.ns!=null)tt.push(pc(g.ns)+' hồ sơ sát biên');if(g.ch)tt.push('kỳ trước '+pc(g.ch.a)+' → kỳ này '+pc(g.ch.b)+(g.ch.off?', luật ngừng bắt':''));
    h+=`<g class="tp${dim}" data-tp="${id}" tabindex="0" role="button" aria-label="${esc(t[1]+', '+DISC[t[0]].n)}"><title>${esc(tt.join(' · '))}</title><circle class="hit" cx="${X}" cy="${Y}" r="16" fill="transparent"/>`;
-   if(g.ns!=null){const rq=rr+4.5*BZ,L=2*Math.PI*rq,fr=Math.min(1,g.ns/.25);h+=`<circle cx="${X}" cy="${Y}" r="${f1(rq)}" fill="none" stroke="#070b16" stroke-width="5.5"/><circle cx="${X}" cy="${Y}" r="${f1(rq)}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.6"/><circle cx="${X}" cy="${Y}" r="${f1(rq)}" fill="none" stroke="#fff" stroke-opacity="${g.hot?1:.62}" stroke-width="${f1((g.hot?3.2:2)*BZ)}" stroke-dasharray="${f1(L*fr)} ${f1(L)}" transform="rotate(-90 ${X} ${Y})" stroke-linecap="round"/>`}
-  h+=nod?`<circle cx="${X}" cy="${Y}" r="${f1(rr)}" fill="#070b16" stroke="${fl?RED3:DOM.SP}" stroke-width="2.2" stroke-dasharray="3 2"/>`:`<circle cx="${X}" cy="${Y}" r="${f1(rr)}" fill="${fl?RED3:DOM.SP}" stroke="#070b16" stroke-width="1.2"/><circle cx="${f1(q[0]-rr*.3)}" cy="${f1(q[1]-rr*.35)}" r="${f1(rr*.32)}" fill="#fff" fill-opacity=".55"/>`;
+   if(g.ns!=null){const rq=rr+4.5*BZ,L=2*Math.PI*rq,fr=Math.min(1,g.ns/.25);h+=`<circle cx="${X}" cy="${Y}" r="${f1(rq)}" fill="none" stroke="#04150f" stroke-width="5.5"/><circle cx="${X}" cy="${Y}" r="${f1(rq)}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.6"/><circle cx="${X}" cy="${Y}" r="${f1(rq)}" fill="none" stroke="#fff" stroke-opacity="${g.hot?1:.62}" stroke-width="${f1((g.hot?3.2:2)*BZ)}" stroke-dasharray="${f1(L*fr)} ${f1(L)}" transform="rotate(-90 ${X} ${Y})" stroke-linecap="round"/>`}
+  h+=nod?`<circle cx="${X}" cy="${Y}" r="${f1(rr)}" fill="#04150f" stroke="${fl?RED3:DOM.SP}" stroke-width="2.2" stroke-dasharray="3 2"/>`:`<circle cx="${X}" cy="${Y}" r="${f1(rr)}" fill="${fl?RED3:DOM.SP}" stroke="#04150f" stroke-width="1.2"/><circle cx="${f1(q[0]-rr*.3)}" cy="${f1(q[1]-rr*.35)}" r="${f1(rr*.32)}" fill="#fff" fill-opacity=".55"/>`;
   if(sel)h+=`<circle cx="${X}" cy="${Y}" r="${f1(rr+9)}" fill="none" stroke="#fff" stroke-width="2"/>`;
    if(fl){const bx=f1(q[0]-rr-6*BZ),by=q[1]-rr-5*BZ;BG+=`<g class="${dim.trim()}" aria-hidden="true"><circle cx="${bx}" cy="${f1(by)}" r="${f1(7.5*BZ)}" fill="${RED3}" stroke="#fff" stroke-width="1.3"/><text x="${bx}" y="${f1(by+4*BZ)}" font-size="${f1(11*BZ)}" font-weight="800" fill="#fff" text-anchor="middle">!</text></g>`}
-   if(g.ch){const up=g.ch.d>0,k=BZ,bx=q[0]+rr+8*k,by=q[1]-rr-5*k,a=4.5*k,c=3.5*k;BG+=`<g class="${dim.trim()}" aria-hidden="true"><rect x="${f1(bx-8*k)}" y="${f1(by-8*k)}" width="${f1(16*k)}" height="${f1(16*k)}" rx="${f1(4*k)}" fill="#070b16" stroke="#fff" stroke-width="1.3"/><path d="${up?`M${f1(bx-a)} ${f1(by+c)}L${f1(bx)} ${f1(by-c)}L${f1(bx+a)} ${f1(by+c)}Z`:`M${f1(bx-a)} ${f1(by-c)}L${f1(bx)} ${f1(by+c)}L${f1(bx+a)} ${f1(by-c)}Z`}" fill="#fff"/></g>`}
+   if(g.ch){const up=g.ch.d>0,k=BZ,bx=q[0]+rr+8*k,by=q[1]-rr-5*k,a=4.5*k,c=3.5*k;BG+=`<g class="${dim.trim()}" aria-hidden="true"><rect x="${f1(bx-8*k)}" y="${f1(by-8*k)}" width="${f1(16*k)}" height="${f1(16*k)}" rx="${f1(4*k)}" fill="#04150f" stroke="#fff" stroke-width="1.3"/><path d="${up?`M${f1(bx-a)} ${f1(by+c)}L${f1(bx)} ${f1(by-c)}L${f1(bx+a)} ${f1(by+c)}Z`:`M${f1(bx-a)} ${f1(by-c)}L${f1(bx)} ${f1(by+c)}L${f1(bx+a)} ${f1(by-c)}Z`}" fill="#fff"/></g>`}
    if(show)TL.push({q,t:t[1],fl,dim:dim.trim(),pri:(sel?2:0)+(NT.has(id)?1:0),dy:rr+15+(g.ns!=null?3:0)});
   h+='</g>'}
   h+=BG;
@@ -1189,8 +1189,8 @@ function tween3(to){const still=!window.matchMedia||matchMedia('(prefers-reduced
 // phát lại 28 ngày: độ dày từng đường chạy theo cửa sổ 7 ngày gần nhất, để mắt thấy lực lệch bắt đầu từ ngày nào
 const PLAY={t:0,prev:'B',d:0};
 function play3(W,ph){if(S.spw[0]!=='W')return '';const d=+S.spw.slice(1),x=ph?12:20,y=ph?26:34,bw=ph?120:190,u=(d-7)/21;
- return `<g aria-hidden="true"><text x="${x}" y="${y}" fill="#e0c36a" font-size="${ph?17:22}" font-weight="700" stroke="#070b16" stroke-width="4" paint-order="stroke">Ngày ${dd(d)}</text>`
-  +`<text x="${x}" y="${y+18}" fill="#c9d3ee" font-size="${ph?11:13}" stroke="#070b16" stroke-width="3" paint-order="stroke">độ dày = lực trong 7 ngày đến hôm đó</text>`
+ return `<g aria-hidden="true"><text x="${x}" y="${y}" fill="#e0c36a" font-size="${ph?17:22}" font-weight="700" stroke="#04150f" stroke-width="4" paint-order="stroke">Ngày ${dd(d)}</text>`
+  +`<text x="${x}" y="${y+18}" fill="#c9d3ee" font-size="${ph?11:13}" stroke="#04150f" stroke-width="3" paint-order="stroke">độ dày = lực trong 7 ngày đến hôm đó</text>`
   +`<rect x="${x}" y="${y+28}" width="${bw}" height="5" rx="2.5" fill="#26304a"/><rect x="${x}" y="${y+28}" width="${(bw*u).toFixed(1)}" height="5" rx="2.5" fill="#e0c36a"/>`
   +`<line x1="${(x+bw*11/21).toFixed(1)}" y1="${y+24}" x2="${(x+bw*11/21).toFixed(1)}" y2="${y+37}" stroke="#fff" stroke-opacity=".6"/>`
   +`<text x="${(x+bw*11/21+4).toFixed(1)}" y="${y+48}" fill="#8a94b0" font-size="11">kỳ sau từ 02/12</text></g>`}
